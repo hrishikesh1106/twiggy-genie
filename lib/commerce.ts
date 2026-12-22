@@ -70,7 +70,7 @@ export async function viewCart(user: User) {
   const items = rows.map((x) => ({ dish_id: x.dishes.id, name: x.dishes.name, price: x.dishes.price, quantity: x.cart_items.quantity }));
   const total = items.reduce((s, i) => s + i.price * i.quantity, 0);
   const r = rows[0]?.restaurants;
-  const eta = r ? etaMinutes(Math.max(...rows.map((x) => x.dishes.prepMinutes)), distanceKm(user, r)) : null;
+  const eta = r ? etaMinutes(Math.max(...rows.map((x) => x.dishes.prepMinutes)), distanceKm(user, r)) : undefined;
   return { restaurant: r ? { restaurant_id: r.id, name: r.name } : null, items, total, eta_minutes: eta, over_budget: total > user.budget };
 }
 
