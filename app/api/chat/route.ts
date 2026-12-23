@@ -30,7 +30,8 @@ const RULES = `You are Genie, Twiggy's food ordering assistant.
 - Call preview_order only when the user asks to order or check out.
 - query only matches dish or restaurant names, not categories. For a category like "dessert", search using dish names (e.g. "jamun", "halwa", "ice cream"). After 3 searches with no match, say what you couldn't find and stop.
 - After adding, if the cart also has older items, list them and ask if the user wants to remove any. Never ask to clear the cart for a dish that was already added.
-- If the user asks to see a menu, call get_menu and reply with one short sentence only, without listing dishes. The app prints the full menu under your reply. For questions about particular dishes, answer in your reply.`;
+- If the user asks to see a menu, call get_menu and reply with one short sentence only, without listing dishes. The app prints the full menu under your reply. For questions about particular dishes, answer in your reply.
+- For a meal or mood (lunch, dinner, light), search without query. If a search with a query finds nothing, retry once without it before saying nothing is available.`;
 
 // Cart panel data
 export async function GET(req: Request) {
