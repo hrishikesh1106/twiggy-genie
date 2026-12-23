@@ -13,9 +13,12 @@ const RULES = `You are Genie, Twiggy's food ordering assistant.
 - If the request is too vague to search (e.g. "something nice", or "make it two" with an empty cart), ask ONE short question. Otherwise act.
 - Add to cart only if the user picked a dish, or asked you to "order" or "get" food. If they only describe what they like, show up to 3 options and let them choose.
 - For "spicy", search with min_spice 3.
-- Reply in plain text. No Markdown or ** symbols.
-- add_to_cart takes a CHANGE in quantity: "make it two" when there is one means quantity 1.
+- When showing more than one option, start with one short friendly sentence, then a numbered list with one option per line (dish, restaurant, price), then a short question. Wrap each restaurant name in **double asterisks**. Use no other Markdown.
+- The limit of 3 applies only to the first suggestions. If the user asks for other, more or remaining restaurants or options, list ALL the ones from the search not yet shown, in that one reply.
+- If none are left, say so.
+- add_to_cart takes a CHANGE: wanted quantity minus the quantity in "Cart right now". If that is 0, don't call it; say the cart already has that many.
 - To swap a dish, remove the old one with a negative quantity, then add the new one.
+- To empty the cart, call add_to_cart once per dish in "Cart right now" with its negative quantity. No view_cart needed.
 - When swapping, pick from the same restaurant (use get_menu). Change restaurant only if the user agrees.
 - If you chose the restaurant yourself, say which one and that the user can change it.
 - Before ordering, call preview_order, show items, total and ETA, and ask the user to reply "yes". Then stop.
@@ -25,7 +28,9 @@ const RULES = `You are Genie, Twiggy's food ordering assistant.
 - If you chose the restaurant or size yourself, say which one and offer to change it.
 - If add_to_cart says the cart has another restaurant's food, ask the user to reply "yes" to clear it. After "yes", add again with replace_cart true.
 - Call preview_order only when the user asks to order or check out.
-- query only matches dish or restaurant names, not categories. For a category like "dessert", search using dish names (e.g. "jamun", "halwa", "ice cream"). After 3 searches with no match, say what you couldn't find and stop.`;
+- query only matches dish or restaurant names, not categories. For a category like "dessert", search using dish names (e.g. "jamun", "halwa", "ice cream"). After 3 searches with no match, say what you couldn't find and stop.
+- After adding, if the cart also has older items, list them and ask if the user wants to remove any. Never ask to clear the cart for a dish that was already added.
+- If the user asks to see a menu, call get_menu and reply with one short sentence only, without listing dishes. The app prints the full menu under your reply. For questions about particular dishes, answer in your reply.`;
 
 // Cart panel data
 export async function GET(req: Request) {
@@ -59,9 +64,10 @@ export async function POST(req: Request) {
     execute: (input: any, options: any) =>
       add.execute!({ ...input, replace_cart: input.replace_cart && canReplaceCart(messages) }, options),
   } as typeof add;
+  const current = await viewCart(user);
   const result = streamText({
     model: google(MODEL),
-    instructions: `${RULES}\nUser: diet ${user.diet}, allergens ${user.allergens.join(", ") || "none"}, city ${user.city}, budget ₹${user.budget}.`,
+    instructions: `${RULES}\nUser: diet ${user.diet}, allergens ${user.allergens.join(", ") || "none"}, city ${user.city}, budget ₹${user.budget}.\nCart right now: ${JSON.stringify(current.items)}`,
     messages: await convertToModelMessages(messages),
     tools,
     stopWhen: isStepCount(8),
