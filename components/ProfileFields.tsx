@@ -5,12 +5,15 @@ export const button = "rounded bg-orange-600 p-2 text-white disabled:opacity-50"
 
 type Values = { diet?: string; city?: string; budget?: number; address?: string; allergens?: string[] };
 
+// Readable names for the stored values
+const label = (s: string) =>
+  ({ nonveg: "Non-veg", tree_nut: "Tree nut" })[s] ?? s[0].toUpperCase() + s.slice(1);
 export function ProfileFields({ v = {} }: { v?: Values }) {
   return (
     <>
       <label>Diet
         <select name="diet" defaultValue={v.diet ?? "veg"} className={input}>
-          {["veg", "jain", "eggetarian", "nonveg"].map((d) => <option key={d}>{d}</option>)}
+          {["veg", "jain", "eggetarian", "nonveg"].map((d) => <option key={d} value={d}>{label(d)}</option>)}
         </select>
       </label>
       <label>City
@@ -23,7 +26,7 @@ export function ProfileFields({ v = {} }: { v?: Values }) {
         <div className="flex flex-wrap gap-3">
           {ALLERGENS.map((a) => (
             <label key={a}>
-              <input type="checkbox" name="allergens" value={a} defaultChecked={v.allergens?.includes(a)} /> {a}
+              <input type="checkbox" name="allergens" value={a} defaultChecked={v.allergens?.includes(a)} /> {label(a)}
             </label>
           ))}
         </div>
