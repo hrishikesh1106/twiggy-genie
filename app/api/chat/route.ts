@@ -69,10 +69,14 @@ export async function POST(req: Request) {
       add.execute!({ ...input, replace_cart: input.replace_cart && canReplaceCart(messages) }, options),
   } as typeof add;
   const current = await viewCart(user);
+  // After an order, hide the older chat from the model, or it thinks those dishes are still in the cart
+  const lastOrder = messages.findLastIndex((m) => m.parts.some((p) =>
+    p.type === "dynamic-tool" && p.toolName === "place_order" && (p.output as any)?.structuredContent?.order_id));
+  const recent = lastOrder < 0 ? messages : messages.slice(lastOrder - 1);
   const result = streamText({
     model: geminiWithBackup(),
     instructions: `${RULES}\nUser: diet ${user.diet}, allergens ${user.allergens.join(", ") || "none"}, city ${user.city}, budget ₹${user.budget}.\nCart right now: ${current.items.length ? JSON.stringify(current.items) : "EMPTY"}`,
-    messages: await convertToModelMessages(messages),
+    messages: await convertToModelMessages(recent),
     tools,
     stopWhen: isStepCount(8),
     // The last step can't use tools, so Genie always replies

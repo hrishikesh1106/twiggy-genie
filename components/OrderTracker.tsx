@@ -1,0 +1,36 @@
+"use client";
+import { useEffect, useState } from "react";
+
+const STAGES = [["PLACED", "Order placed"], ["ACCEPTED", "Restaurant accepted"], ["PREPARING", "Preparing your food"],
+  ["OUT_FOR_DELIVERY", "Out for delivery"], ["DELIVERED", "Delivered"]];
+
+export function OrderTracker({ id }: { id: number }) {
+  const [status, setStatus] = useState("PLACED");
+
+  useEffect(() => {
+    const events = new EventSource(`/api/orders/${id}/stream`);
+    events.onmessage = (e) => {
+      const next = JSON.parse(e.data).status;
+      setStatus(next);
+      if (next === "DELIVERED" || next === "CANCELLED") events.close();
+    };
+    return () => events.close();
+  }, [id]);
+
+  const current = STAGES.findIndex(([key]) => key === status);
+  return (
+    <div aria-live="polite" className="w-72 rounded-2xl bg-white px-4 py-3 shadow-sm">
+      <p className="mb-2 font-bold">Order #{id}</p>
+      {status === "CANCELLED" ? <p className="text-red-600">Order cancelled</p> : (
+        <ol className="flex flex-col gap-1.5 text-sm">
+          {STAGES.map(([key, label], i) => (
+            <li key={key} className={`flex items-center gap-2 ${i > current ? "text-gray-400" : ""}`}>
+              <span className={`h-2.5 w-2.5 rounded-full ${i > current ? "bg-sand" : i === current && key !== "DELIVERED" ? "animate-pulse bg-orange-600" : "bg-green-600"}`} />
+              <span className={i === current ? "font-semibold" : ""}>{label}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}

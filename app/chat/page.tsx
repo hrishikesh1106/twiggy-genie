@@ -6,6 +6,7 @@ import { PROMPTS, Sidebar } from "@/components/Sidebar";
 import { suggest } from "@/lib/suggest";
 import { Loader, MenuList, ToolTrace } from "@/components/ToolActivity";
 import type { UIMessage } from "ai";
+import { OrderTracker } from "@/components/OrderTracker";
 
 type Cart = { restaurant: { name: string } | null; items: { dish_id: string; name: string; price: number; quantity: number }[]; total: number; eta_minutes?: number; over_budget: boolean };
 
@@ -82,6 +83,10 @@ export default function Chat() {
                   <p key={i} className={m.role === "user" ? "whitespace-pre-wrap" : "whitespace-pre-wrap rounded-2xl bg-white px-4 py-3 shadow-sm"}>{textFor(m, x.text).split("**").map((s, j) => (j % 2 ? <strong key={j}>{s}</strong> : s))}</p>
                 ))}
                 {menu && <MenuList part={menu} />}
+                                {tools.map((t) => {
+                  const orderId = (t.output as any)?.structuredContent?.order_id;
+                  return t.toolName === "place_order" && orderId ? <OrderTracker key={orderId} id={orderId} /> : null;
+                })}
               </div>
             );
           })}
