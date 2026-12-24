@@ -1,6 +1,9 @@
 import type { UIMessage } from "ai";
 
-const YES = /^((yes|y|yeah|yep|haan|confirm)( please)?([, ]+(place|confirm)( (it|the order))?)?|place (it|the order)|go ahead)[.! ]*$/i;
+const WORD = "(yes|y|yeah|yep|han|haan|haa|ha|sure)( ji| please)?";
+const ACTION = "((place|confirm)( (it|the order|my order))?|order (it|this)|go ahead|(order )?(kar|laga) (do|dijiye|de))";
+const YES = new RegExp(`^(${WORD}([, ]+${ACTION})?|${ACTION})( please)?[.! ]*$`, "i");
+const NO = /\b(no|nope|not|don'?t|cancel|stop|wait|nahi|mat)\b/i;
 
 const textOf = (m: UIMessage) => m.parts.map((p) => (p.type === "text" ? p.text : "")).join("").trim();
 
@@ -10,10 +13,11 @@ export function approvals(messages: UIMessage[], confirmationId: string) {
     p.type === "dynamic-tool" && p.toolName === "preview_order" && p.state === "output-available" &&
     (p.output as any)?.structuredContent?.confirmation_id === confirmationId));
   if (shown < 0) return 0;
-  const replies = messages.slice(shown + 1).filter((m) => m.role === "user");
-  return replies.every((m) => YES.test(textOf(m))) ? replies.length : 0;
+  const replies = messages.slice(shown + 1).filter((m) => m.role === "user").map(textOf);
+  if (replies.some((t) => NO.test(t))) return 0;
+  // Count the yeses at the end, so one unclear reply doesn't block a later clear yes
+  return replies.length - 1 - replies.findLastIndex((t) => !YES.test(t));
 }
-
 
 // The cart may be cleared only if the last add was refused and the user then said yes
 export function canReplaceCart(messages: UIMessage[]) {

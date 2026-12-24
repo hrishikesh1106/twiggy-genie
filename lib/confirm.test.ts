@@ -12,3 +12,10 @@ test("order needs a yes after the preview", () => {
   expect(approvals([preview, user("yes")], "abc")).toBe(1);
   expect(approvals([preview, user("yes"), user("yes, place it")], "abc")).toBe(2);
 });
+
+test("Hinglish yes, and an unclear reply doesn't block a later yes", () => {
+  for (const t of ["han order kar do", "yes order it", "haan", "order it"]) expect(approvals([preview, user(t)], "abc")).toBe(1);
+  expect(approvals([preview, user("hmm what is the eta"), user("yes")], "abc")).toBe(1);
+  expect(approvals([preview, user("nahi"), user("yes")], "abc")).toBe(0);
+  expect(approvals([preview, user("yes but remove the dosa")], "abc")).toBe(0);
+});

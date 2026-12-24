@@ -1,12 +1,20 @@
 "use client";
 import { useChat } from "@ai-sdk/react";
+import { Voice } from "@/components/Voice";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PROMPTS, Sidebar } from "@/components/Sidebar";
 import { suggest } from "@/lib/suggest";
 import { Loader, MenuList, ToolTrace } from "@/components/ToolActivity";
+import type { UIMessage } from "ai";
 
 type Cart = { restaurant: { name: string } | null; items: { dish_id: string; name: string; price: number; quantity: number }[]; total: number; eta_minutes?: number; over_budget: boolean };
 
+// If place_order was tried and failed, show our own message, not the AI's
+function textFor(m: UIMessage, text: string) {
+  const tries = m.parts.flatMap((p) => (p.type === "dynamic-tool" && p.toolName === "place_order" ? [p.output as any] : []));
+  const failed = tries.length > 0 && !tries.some((o) => o?.structuredContent?.order_id);
+  return failed ? 'Your order is not placed yet. Reply "yes" to confirm, or say "place my order" for a fresh preview.' : text;
+}
 export default function Chat() {
   const { messages, sendMessage, status, error } = useChat();
   const [text, setText] = useState("");
@@ -71,7 +79,7 @@ export default function Chat() {
               <div key={m.id} className={m.role === "user" ? "max-w-[80%] self-end rounded-2xl bg-orange-600 px-4 py-3 text-white" : "flex max-w-[85%] flex-col gap-2"}>
                 {tools.length > 0 && <ToolTrace parts={tools} />}
                 {m.parts.map((x, i) => x.type === "text" && x.text && (
-                  <p key={i} className={m.role === "user" ? "whitespace-pre-wrap" : "whitespace-pre-wrap rounded-2xl bg-white px-4 py-3 shadow-sm"}>{x.text.split("**").map((s, j) => (j % 2 ? <strong key={j}>{s}</strong> : s))}</p>
+                  <p key={i} className={m.role === "user" ? "whitespace-pre-wrap" : "whitespace-pre-wrap rounded-2xl bg-white px-4 py-3 shadow-sm"}>{textFor(m, x.text).split("**").map((s, j) => (j % 2 ? <strong key={j}>{s}</strong> : s))}</p>
                 ))}
                 {menu && <MenuList part={menu} />}
               </div>
@@ -90,6 +98,8 @@ export default function Chat() {
         </div>
 
         <form onSubmit={submit} className="flex gap-2 border-t border-sand bg-white p-4">
+          <Voice onSpeech={send} busy={busy}
+            reply={!busy && last?.role === "assistant" ? last.parts.map((x) => (x.type === "text" ?  textFor(last, x.text) : "")).join(" ").trim() : ""} />
           <input value={text} onChange={(e) => setText(e.target.value)} aria-label="Message Genie" placeholder="Something spicy under ₹300" className="min-w-0 flex-1 rounded-full bg-sand px-5 py-3" />
           <button disabled={busy} className="rounded-full bg-orange-600 px-6 font-semibold text-white disabled:opacity-50">Send</button>
         </form>

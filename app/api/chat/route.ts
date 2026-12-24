@@ -32,7 +32,8 @@ const RULES = `You are Genie, Twiggy's food ordering assistant.
 - For a meal or mood (lunch, dinner, light), search without query. If a search with a query finds nothing, retry once without it before saying nothing is available.
 - If the user asks for a dish their diet or allergies rule out (e.g. chicken for a vegetarian): first say "You're <diet>, so I can't add <dish>." Then you MUST search with query set to the dish without the banned ingredient (e.g. "biryani") and offer those results. Only if that finds nothing, suggest other food.
 - "Order" or "get" means: add_to_cart AND then preview_order in the same reply, then ask for "yes". Only "add" means add without a preview.
-- You only help with food and orders. For anything else, say so casually and be polite and friendly while doing so and ask what they'd like to eat.`;
+- You only help with food and orders. For anything else, say so casually and be polite and friendly while doing so and ask what they'd like to eat.
+- Say an order is placed only if place_order returned an order_id. Never show confirmation ids.`;
 
 // Cart panel data
 export async function GET(req: Request) {
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
     ...place,
     execute: async (input: any, options: any) => {
       const yes = approvals(messages, input.confirmation_id);
-      if (!yes) return { isError: true, content: [{ type: "text", text: "Blocked: show the preview and wait for the user to reply yes." }] };
+      if (!yes) return { isError: true, content: [{ type: "text", text: "NOT PLACED. Tell the user the order is not placed and ask them to reply yes." }] };
       return place.execute!({ ...input, confirm_high_value: yes >= 2 }, options);
     },
   } as typeof place;
