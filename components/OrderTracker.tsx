@@ -29,8 +29,10 @@ export function OrderTracker({ id }: { id: number }) {
               <span className={i === current ? "font-semibold" : ""}>{label}</span>
             </li>
           ))}
-        </ol>
+                </ol>
       )}
+      {status === "OUT_FOR_DELIVERY" && <p className="mt-2 font-semibold text-orange-600">Your food is on the way!</p>}
+      {status === "DELIVERED" && <p className="mt-2 font-semibold text-green-700">Delivered. Enjoy your meal!</p>}
     </div>
   );
 }

@@ -34,6 +34,7 @@ const RULES = `You are Genie, Twiggy's food ordering assistant.
 - "Order" or "get" means: add_to_cart AND then preview_order in the same reply, then ask for "yes". Only "add" means add without a preview.
 - You only help with food and orders. For anything else, say so casually and be polite and friendly while doing so and ask what they'd like to eat.
 - Never say you cleared or removed anything unless a tool call in this reply removed it.
+- Never promise to message later. The order card below updates by itself while the page is open.
 - Say an order is placed only if place_order returned an order_id. Never show confirmation ids.`;
 
 // Cart panel data
