@@ -1,12 +1,10 @@
-import { google } from "@ai-sdk/google";
+import { geminiWithBackup } from "@/lib/model";
 import { createMCPClient } from "@ai-sdk/mcp";
 import { convertToModelMessages, createUIMessageStreamResponse, isStepCount, streamText, toUIMessageStream, type UIMessage } from "ai";
 import { getUser, signToken } from "@/lib/auth";
 import { viewCart } from "@/lib/commerce";
 import { approvals , canReplaceCart} from "@/lib/confirm";
 import { withUser } from "@/lib/http";
-
-const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 
 const RULES = `You are Genie, Twiggy's food ordering assistant.
 - Use the tools for all facts. Never invent dishes, prices or ids.
@@ -31,7 +29,8 @@ const RULES = `You are Genie, Twiggy's food ordering assistant.
 - query only matches dish or restaurant names, not categories. For a category like "dessert", search using dish names (e.g. "jamun", "halwa", "ice cream"). After 3 searches with no match, say what you couldn't find and stop.
 - After adding, if the cart also has older items, list them and ask if the user wants to remove any. Never ask to clear the cart for a dish that was already added.
 - If the user asks to see a menu, call get_menu and reply with one short sentence only, without listing dishes. The app prints the full menu under your reply. For questions about particular dishes, answer in your reply.
-- For a meal or mood (lunch, dinner, light), search without query. If a search with a query finds nothing, retry once without it before saying nothing is available.`;
+- For a meal or mood (lunch, dinner, light), search without query. If a search with a query finds nothing, retry once without it before saying nothing is available.
+- If the user asks for a dish their diet or allergies rule out (e.g. chicken for a vegetarian): first say "You're <diet>, so I can't add <dish>." Then you MUST search with query set to the dish without the banned ingredient (e.g. "biryani") and offer those results. Only if that finds nothing, suggest other food.`;
 
 // Cart panel data
 export async function GET(req: Request) {
@@ -67,7 +66,7 @@ export async function POST(req: Request) {
   } as typeof add;
   const current = await viewCart(user);
   const result = streamText({
-    model: google(MODEL),
+    model: geminiWithBackup(),
     instructions: `${RULES}\nUser: diet ${user.diet}, allergens ${user.allergens.join(", ") || "none"}, city ${user.city}, budget ₹${user.budget}.\nCart right now: ${JSON.stringify(current.items)}`,
     messages: await convertToModelMessages(messages),
     tools,
