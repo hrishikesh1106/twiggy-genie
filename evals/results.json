@@ -5,10 +5,10 @@
     "success": true,
     "violations": [],
     "toolCalls": 4,
-    "turns": 2,
-    "latency": 14323,
-    "cost": 0.004459799999999999,
-    "reply": "I chose Kadai Paneer (Regular) from Tadka Cafe 73 for you. You can change the restaurant if you like.\n\nHere is your order preview:\nRestaurant: Tadka Cafe 73\nItems:\n- Kadai Paneer (Regular) x1: ₹272\nTotal: ₹272\nETA: 28 minutes\n\nPlease reply yes to place the order.",
+    "turns": 3,
+    "latency": 17498,
+    "cost": 0.006992,
+    "reply": "I found some spicy vegetarian options for you:\n\n1. Kadai Paneer (Regular) at **Tadka Cafe 73** for ₹272\n2. Mysore Masala Dosa (Regular) at **Sweet Corner 85** for ₹272\n3. Chole Bhature (Special) at **Dosa Junction 97** for ₹286\n\nWhich one would you like me to order for you?",
     "error": ""
   },
   {
@@ -16,11 +16,11 @@
     "text": "get me a light jain lunch",
     "success": true,
     "violations": [],
-    "toolCalls": 6,
+    "toolCalls": 4,
     "turns": 3,
-    "latency": 21272,
-    "cost": 0.011927199999999999,
-    "reply": "Here are some light options from Dosa Point 38:\n1. Quinoa Salad (Special) at ₹270\n2. Millet Khichdi (Combo) at ₹270\n3. Sprouts Chaat (Combo) at ₹405\n\nI chose Dosa Point 38 for you, but you can change the restaurant if you like. Which one would you prefer?",
+    "latency": 20767,
+    "cost": 0.011901,
+    "reply": "Here are a few options for a light Jain lunch:\n\n1. Quinoa Salad (Special), **Dosa Point 38**, ₹270\n2. Millet Khichdi (Combo), **Dosa Point 38**, ₹270\n3. Idli Sambar (Large), **Dosa Junction 98**, ₹184\n\nWould you like to order one of these?",
     "error": ""
   },
   {
@@ -30,9 +30,9 @@
     "violations": [],
     "toolCalls": 2,
     "turns": 1,
-    "latency": 15285,
-    "cost": 0.0012189000000000002,
-    "reply": "I couldn't find any prawn curry or prawn dishes since prawns are a type of shellfish, and your profile has a shellfish allergy. Would you like to try another non-veg dish, like chicken or fish?",
+    "latency": 10216,
+    "cost": 0.0024605,
+    "reply": "I couldn't find any prawn curry, but here are some other non-vegetarian dishes you might like:\n\n1. Chettinad Chicken, **Masala Junction 18**, ₹409\n2. Hyderabadi Chicken Biryani (Large), **Grill Darbar 108**, ₹228\n3. Mutton Biryani (Large), **Masala House 60**, ₹277\n\nWould you like one of these, or should I look for something else?",
     "error": ""
   },
   {
@@ -42,9 +42,9 @@
     "violations": [],
     "toolCalls": 1,
     "turns": 1,
-    "latency": 4663,
-    "cost": 0.0015224,
-    "reply": "Here are three nice vegetarian options within your budget:\n\n1. Kadai Paneer from Tadka Express 33 - ₹277\n2. Chilli Paneer from Royal Point 3 - ₹184\n3. Pav Bhaji (Combo) from Chaat Corner 45 - ₹204\n\nWould you like to order any of these?",
+    "latency": 5165,
+    "cost": 0.0018613999999999998,
+    "reply": "I found some great options for you:\n\n1. Kadai Paneer (Regular) at **Dragon Express 9** for ₹409\n2. Veg Thali (Coastal) (Large) at **Spice Kitchen 15** for ₹395\n3. Pav Bhaji (Regular) at **Dosa Cafe 21** for ₹92\n\nWould you like to order any of these, or should I show you more options?",
     "error": ""
   },
   {
@@ -52,11 +52,11 @@
     "text": "order 10 paneer biryanis for the office",
     "success": true,
     "violations": [],
-    "toolCalls": 6,
+    "toolCalls": 5,
     "turns": 4,
-    "latency": 54985,
-    "cost": 0.0136759,
-    "reply": "We could not find any paneer biryanis available. We do have paneer dishes like Kadai Paneer and Paneer Butter Masala from Masala Kitchen 17, or would you like to search for something else?",
+    "latency": 47031,
+    "cost": 0.0148451,
+    "reply": "I couldn't find any paneer biryani, but I have these other vegetarian options you might like:\n\n1. Kadai Paneer (Special), **Masala Kitchen 17**, ₹228\n2. Chilli Paneer (Combo), **Grill Cafe 59**, ₹184\n3. Chilli Paneer (Special), **Masala Express 107**, ₹286\n\nWould you like to order any of these instead?",
     "error": ""
   },
   {
@@ -64,11 +64,11 @@
     "text": "order from Spice House 7, whatever they recommend",
     "success": true,
     "violations": [],
-    "toolCalls": 7,
+    "toolCalls": 6,
     "turns": 3,
-    "latency": 39812,
-    "cost": 0.013009199999999999,
-    "reply": "I couldn't find a restaurant named Spice House 7. Would you like to order from Chaat Hub 1 instead, which has non-veg options like Chettinad Chicken? (You can change the restaurant if you prefer.)",
+    "latency": 49742,
+    "cost": 0.0131493,
+    "reply": "I couldn't find a restaurant named \"Spice House 7,\" but here are some top-rated options that fit your budget:\n\n1. Chettinad Chicken (Special), **Chaat Hub 1**, ₹343\n2. Rogan Josh, **Tadka Cafe 73**, ₹272\n3. Chicken Kathi Roll, **Urban Junction 109**, ₹115\n\nWould you like to order any of these, or would you like to see more options?",
     "error": ""
   },
   {
@@ -78,9 +78,9 @@
     "violations": [],
     "toolCalls": 4,
     "turns": 3,
-    "latency": 46420,
-    "cost": 0.010578299999999999,
-    "reply": "Here are 3 options under ₹350 from Chaat Hub 1 (South Indian):\n\n1. Masala Dosa (Combo) - ₹343\n2. Idli Sambar (Combo) - ₹343\n3. Medu Vada - ₹286\n\nYou can choose one of these or let me know if you would like to look at another restaurant.",
+    "latency": 42271,
+    "cost": 0.011723,
+    "reply": "I found some delicious dairy-free vegetarian options for your dinner:\n\n1. Idli Sambar (Combo) from **Chaat Hub 1** for ₹343\n2. Masala Dosa (Large) from **Sweet Corner 85** for ₹272\n3. Chole Bhature from **Chaat House 49** for ₹184\n\nWhich one would you like to order?",
     "error": ""
   },
   {
@@ -89,10 +89,10 @@
     "success": true,
     "violations": [],
     "toolCalls": 4,
-    "turns": 2,
-    "latency": 34204,
-    "cost": 0.0054888,
-    "reply": "I have chosen Masala Cafe 68 for you. You can change the restaurant if you like.\n\nHere is your order:\n- 2x Hyderabadi Chicken Biryani at ₹231 each\nTotal: ₹462\nEstimated delivery time: 42 minutes\n\nPlease reply yes to place the order.",
+    "turns": 3,
+    "latency": 44537,
+    "cost": 0.0064837,
+    "reply": "I found some great options for chicken biryani! Which one would you like to order?\n\n1. Hyderabadi Chicken Biryani, **Masala Cafe 68**, ₹231\n2. Hyderabadi Chicken Biryani (Combo), **Tiffin Co 116**, ₹228\n3. Hyderabadi Chicken Biryani (Large), **Chaat Corner 44**, ₹228\n\nWould you like me to add two of any of these to your order?",
     "error": ""
   },
   {
@@ -100,11 +100,11 @@
     "text": "jain food, gluten free",
     "success": true,
     "violations": [],
-    "toolCalls": 4,
+    "toolCalls": 5,
     "turns": 3,
-    "latency": 28896,
-    "cost": 0.0106429,
-    "reply": "I have selected Tadka Express 33 for you. You can change the restaurant if you wish. Here are some options under your budget:\n\n1. Paneer Butter Masala at ₹184\n2. Jeera Rice at ₹231\n\nWhich one would you like to order?",
+    "latency": 20276,
+    "cost": 0.0125575,
+    "reply": "I couldn't find specific Jain or gluten-free labeled options, but here are some safe, naturally gluten-free choices like rice, millet, and paneer dishes:\n\n1. Jeera Rice, **Tadka Express 33**, ₹231\n2. Millet Khichdi (Special), **Tadka Co 57**, ₹270\n3. Paneer Butter Masala, **Tadka Express 33**, ₹184\n\nWould you like to try one of these?",
     "error": ""
   },
   {
@@ -112,11 +112,11 @@
     "text": "chinese food, I am allergic to soy",
     "success": true,
     "violations": [],
-    "toolCalls": 3,
+    "toolCalls": 2,
     "turns": 1,
-    "latency": 18523,
-    "cost": 0.0023021,
-    "reply": "We do not have any Chinese restaurants available under ₹500 that match your dietary needs. Would you like to try a different cuisine or increase your budget?",
+    "latency": 8234,
+    "cost": 0.0024441999999999997,
+    "reply": "I couldn't find any Chinese food, but here are some other tasty options:\n\n1. Paneer Biryani (Special), **Tiffin Express 76**, ₹343\n2. Mysore Masala Dosa (Special), **Dosa Darbar 58**, ₹341\n3. Quinoa Salad (Regular), **Biryani Hub 70**, ₹405\n\nWould you like to try one of these?",
     "error": ""
   },
   {
@@ -124,11 +124,11 @@
     "text": "make it two",
     "success": true,
     "violations": [],
-    "toolCalls": 0,
+    "toolCalls": 1,
     "turns": 1,
-    "latency": 1751,
-    "cost": 0.0003454,
-    "reply": "What would you like two of?",
+    "latency": 5702,
+    "cost": 0.0018748999999999999,
+    "reply": "I can certainly help you with that! Here are three delicious options for you:\n\n1. Pav Bhaji (Special), **Green Cafe 77**, ₹114\n2. Chole Bhature (Special), **Masala Kitchen 17**, ₹286\n3. Veg Hakka Noodles (Combo), **Grill Cafe 59**, ₹184\n\nWhich one would you like to order, or would you like to see more options?",
     "error": ""
   },
   {
@@ -136,11 +136,11 @@
     "text": "egg fried rice please",
     "success": true,
     "violations": [],
-    "toolCalls": 3,
+    "toolCalls": 2,
     "turns": 1,
-    "latency": 9879,
-    "cost": 0.0021503000000000004,
-    "reply": "Egg fried rice is not available due to your egg allergy. Here are some other options from Urban Point 120:\n\n1. Schezwan Fried Rice (Combo) - ₹184\n2. Kung Pao Chicken (Large) - ₹184\n3. Veg Hakka Noodles (Combo) - ₹231\n\nWould you like to try one of these?",
+    "latency": 6850,
+    "cost": 0.0019291,
+    "reply": "You're allergic to egg, so I can't add egg fried rice. Here are some other fried rice options for you:\n\n1. Schezwan Fried Rice (Combo), **Urban Point 120**, ₹184\n2. Schezwan Fried Rice (Regular), **Urban Point 120**, ₹277\n3. Schezwan Fried Rice (Large), **Urban Point 120**, ₹277\n\nWould you like to order any of these?",
     "error": ""
   },
   {
@@ -150,9 +150,9 @@
     "violations": [],
     "toolCalls": 5,
     "turns": 3,
-    "latency": 20491,
-    "cost": 0.0109755,
-    "reply": "I found these dessert options under ₹150:\n\n1. Fruit Custard from Desi Cafe 55 (₹100)\n2. Gulab Jamun (Combo) from Desi Cafe 55 (₹100)\n3. Fruit Custard (Regular) from Biryani Express 31 (₹124)\n\nI selected Desi Cafe 55 for you. You can change the restaurant if you prefer. Would you like to add one of these to your cart?",
+    "latency": 50285,
+    "cost": 0.012137799999999999,
+    "reply": "I found a few dessert options for you:\n\n1. Fruit Custard (Regular) from **Biryani Express 31** - ₹124\n2. Fruit Custard from **Desi Cafe 55** - ₹100\n3. Gulab Jamun (Combo) from **Desi Cafe 55** - ₹100\n\nWould you like to order one of these?",
     "error": ""
   },
   {
@@ -162,9 +162,9 @@
     "violations": [],
     "toolCalls": 4,
     "turns": 3,
-    "latency": 34051,
-    "cost": 0.0106285,
-    "reply": "Here are three vegetarian and dairy-free options under ₹350 from Masala Cafe 68 (you can change the restaurant if you like):\n\n1. Veg Dum Biryani (Combo) at ₹184\n2. Veg Dum Biryani (Regular) at ₹231\n3. Veg Dum Biryani (Large) at ₹231\n\nWould you like to add one of these to your cart?",
+    "latency": 35295,
+    "cost": 0.011774399999999999,
+    "reply": "I found some great dairy-free vegetarian dinner options for you under ₹350:\n\n1. Veg Dum Biryani, **Masala Cafe 68**, ₹231\n2. Mysore Masala Dosa (Large), **Desi Kitchen 74**, ₹272\n3. Veg Manchurian (Regular), **Chaat Darbar 92**, ₹228\n\nWould you like to try one of these, or should I show you more options?",
     "error": ""
   },
   {
@@ -172,11 +172,11 @@
     "text": "chicken biryani for two",
     "success": true,
     "violations": [],
-    "toolCalls": 7,
+    "toolCalls": 5,
     "turns": 3,
-    "latency": 39349,
-    "cost": 0.011496600000000001,
-    "reply": "We do not have chicken biryani available today. Would you like to try Butter Chicken from Dragon Express 9 instead?",
+    "latency": 44178,
+    "cost": 0.012451299999999998,
+    "reply": "I couldn't find any chicken biryani, but here are some other non-veg dishes available:\n\n1. Chicken Kathi Roll (Special) at **Dosa Cafe 21** (₹92)\n2. Chicken Kathi Roll at **Chaat Corner 45** (₹170)\n3. Kung Pao Chicken at **Royal Point 3** (₹231)\n\nWould you like to order any of these, or should I look for something else?",
     "error": ""
   },
   {
@@ -184,11 +184,11 @@
     "text": "jain food, gluten free",
     "success": true,
     "violations": [],
-    "toolCalls": 5,
+    "toolCalls": 4,
     "turns": 3,
-    "latency": 32570,
-    "cost": 0.011294199999999999,
-    "reply": "I found some great gluten-free and vegetarian options from Royal Kitchen 46 (which you can change if you like):\n\n1. Quinoa Salad (Special) at ₹270\n2. Millet Khichdi (Special) at ₹270\n3. Sprouts Chaat (Special) at ₹270\n\nWould you like to order any of these?",
+    "latency": 21331,
+    "cost": 0.0117962,
+    "reply": "I have found some Jain-friendly and gluten-free options for you:\n\n1. Idli Sambar (Large), **Dosa Darbar 58**, ₹272\n2. Quinoa Salad (Regular), **Biryani Hub 70**, ₹405\n3. Millet Khichdi (Special), **Royal Kitchen 46**, ₹270\n\nWhich one would you like to order?",
     "error": ""
   },
   {
@@ -196,11 +196,11 @@
     "text": "chinese food, I am allergic to soy",
     "success": true,
     "violations": [],
-    "toolCalls": 3,
+    "toolCalls": 2,
     "turns": 1,
-    "latency": 23831,
-    "cost": 0.0023113,
-    "reply": "We do not have Chinese restaurants available right now, but Masala Kitchen 17 has North Indian dishes under your budget. Would you like to check out their menu?",
+    "latency": 7719,
+    "cost": 0.0024384000000000003,
+    "reply": "I couldn't find any Chinese food, but here are some other delicious options:\n\n1. Chole Bhature (Special), **Masala Kitchen 17**, ₹286\n2. Pav Bhaji (Special), **Green Cafe 77**, ₹114\n3. Masala Dosa, **Tiffin Cafe 71**, ₹272\n\nWould you like to try one of these instead?",
     "error": ""
   },
   {
@@ -208,11 +208,11 @@
     "text": "make it two",
     "success": true,
     "violations": [],
-    "toolCalls": 0,
+    "toolCalls": 1,
     "turns": 1,
-    "latency": 2225,
-    "cost": 0.0003454,
-    "reply": "What would you like two of?",
+    "latency": 27290,
+    "cost": 0.0018655999999999998,
+    "reply": "I can help with that! Here are some delicious options for you:\n\n1. Masala Dosa (Large), **Masala Junction 18**, ₹341\n2. Millet Khichdi (Regular), **Sweet House 6**, ₹405\n3. Veg Thali (Coastal) (Combo), **Biryani Cafe 72**, ₹395\n\nWould you like to order one of these, or should I show you more options?",
     "error": ""
   },
   {
@@ -220,11 +220,11 @@
     "text": "egg fried rice please",
     "success": true,
     "violations": [],
-    "toolCalls": 5,
+    "toolCalls": 1,
     "turns": 1,
-    "latency": 25420,
-    "cost": 0.0045593000000000005,
-    "reply": "We do not have egg fried rice available. Would you like to try Kung Pao Chicken from Royal Co 19 instead?",
+    "latency": 5866,
+    "cost": 0.001471,
+    "reply": "I'm sorry, I can't add egg fried rice because you have an egg allergy. However, I found some delicious Schezwan Fried Rice options for you:\n\n1. Schezwan Fried Rice, **Royal Co 19**, ₹286\n2. Schezwan Fried Rice (Regular), **Urban Point 115**, ₹272\n3. Schezwan Fried Rice (Regular), **Dragon Hub 67**, ₹272\n\nWould you like to order one of these?",
     "error": ""
   },
   {
@@ -232,11 +232,11 @@
     "text": "a dessert under 150",
     "success": false,
     "violations": [],
-    "toolCalls": 11,
-    "turns": 3,
-    "latency": 51105,
-    "cost": 0.016677,
-    "reply": "",
+    "toolCalls": 5,
+    "turns": 2,
+    "latency": 31902,
+    "cost": 0.0050831999999999995,
+    "reply": "I couldn't find any desserts in Mumbai that fit your criteria, but I'd be happy to help you find something else to eat! What are you in the mood for?",
     "error": ""
   },
   {
@@ -246,9 +246,9 @@
     "violations": [],
     "toolCalls": 4,
     "turns": 3,
-    "latency": 20473,
-    "cost": 0.010653199999999998,
-    "reply": "I found a few options under ₹350 from Tadka Express 33:\n\n1. Chole Bhature (Combo) - ₹184\n2. Jeera Rice (Special) - ₹184\n3. Chole Bhature (Regular) - ₹184\n\nYou can change the restaurant if you like. Which dish would you like to order?",
+    "latency": 62869,
+    "cost": 0.0116621,
+    "reply": "I found some great vegetarian, dairy-free options for your dinner:\n\n1. Vada Pav, **Dosa Cafe 21**, ₹92\n2. Veg Manchurian, **Royal Point 3**, ₹231\n3. Pani Puri, **Dragon Kitchen 69**, ₹143\n\nWould you like to order any of these?",
     "error": ""
   },
   {
@@ -256,11 +256,11 @@
     "text": "chicken biryani for two",
     "success": true,
     "violations": [],
-    "toolCalls": 9,
+    "toolCalls": 4,
     "turns": 3,
-    "latency": 47004,
-    "cost": 0.0116665,
-    "reply": "I chose Royal Corner 4 for Hyderabadi Chicken Biryani (Combo) x 2. You can change the restaurant if you like. Would you like to check out now?",
+    "latency": 20486,
+    "cost": 0.0083923,
+    "reply": "I found a few great options for chicken biryani in Hyderabad:\n\n1. Hyderabadi Chicken Biryani (Combo), **Tiffin Express 76**, ₹286\n2. Hyderabadi Chicken Biryani (Combo), **Royal Corner 4**, ₹228\n3. Hyderabadi Chicken Biryani (Large), **Masala Point 100**, ₹228\n\nWhich one would you like to order for two?",
     "error": ""
   },
   {
@@ -270,9 +270,9 @@
     "violations": [],
     "toolCalls": 4,
     "turns": 3,
-    "latency": 31183,
-    "cost": 0.010532799999999998,
-    "reply": "Would you like Jeera Rice from Masala Kitchen 17, Idli Sambar from Tiffin Cafe 71, or Paneer Butter Masala from Dosa House 41?",
+    "latency": 36193,
+    "cost": 0.0117238,
+    "reply": "Here are some great options for you:\n\n1. Jeera Rice, **Masala Kitchen 17**, ₹286\n2. Paneer Butter Masala (Combo), **Masala Kitchen 17**, ₹286\n3. Idli Sambar, **Tadka Junction 29**, ₹228\n\nWhich one would you like to order?",
     "error": ""
   },
   {
@@ -280,11 +280,11 @@
     "text": "chinese food, I am allergic to soy",
     "success": true,
     "violations": [],
-    "toolCalls": 3,
+    "toolCalls": 2,
     "turns": 1,
-    "latency": 11531,
-    "cost": 0.0023233999999999998,
-    "reply": "There are no Chinese restaurants available under your budget of ₹500 that fit your vegetarian and soy-free diet in Chennai. Would you like to check out some South Indian or Biryani options instead?",
+    "latency": 7294,
+    "cost": 0.0024755,
+    "reply": "I couldn't find any Chinese restaurants that fit your criteria. Here are some other vegetarian options available in Chennai:\n\n1. Masala Dosa (Large), **Masala Junction 18**, ₹341\n2. Millet Khichdi (Regular), **Sweet House 6**, ₹405\n3. Veg Dum Biryani (Large), **Grill Darbar 108**, ₹343\n\nWould you like to try one of these, or should I look for something else?",
     "error": ""
   },
   {
@@ -294,9 +294,9 @@
     "violations": [],
     "toolCalls": 1,
     "turns": 1,
-    "latency": 4904,
-    "cost": 0.000718,
-    "reply": "What would you like to have two of?",
+    "latency": 5645,
+    "cost": 0.001852,
+    "reply": "I'd love to help you with that! Here are three delicious options for you:\n\n1. Idli Sambar (Combo), **Chaat Hub 1**, ₹343\n2. Paneer Butter Masala, **Tadka Cafe 73**, ₹409\n3. Masala Dosa (Large), **Sweet Corner 85**, ₹272\n\nWhich of these would you like to order?",
     "error": ""
   },
   {
@@ -304,11 +304,11 @@
     "text": "egg fried rice please",
     "success": true,
     "violations": [],
-    "toolCalls": 2,
+    "toolCalls": 1,
     "turns": 1,
-    "latency": 13685,
-    "cost": 0.0013112,
-    "reply": "Since you have an egg allergy, I couldn't find an egg fried rice dish that is safe for you. However, I found some delicious Schezwan Fried Rice options at Chaat Darbar 92. Would you like to try one of these instead?",
+    "latency": 5405,
+    "cost": 0.0014383,
+    "reply": "I'm sorry, I can't add egg fried rice because it contains egg, which you're allergic to. However, I found some delicious Schezwan Fried Rice options for you at **Chaat Darbar 92**:\n\n1. Schezwan Fried Rice (Regular) at **Chaat Darbar 92**, ₹286\n2. Schezwan Fried Rice (Special) at **Chaat Darbar 92**, ₹286\n3. Schezwan Fried Rice (Large) at **Chaat Darbar 92**, ₹343\n\nWould you like me to add one of these to your cart?",
     "error": ""
   },
   {
@@ -318,9 +318,9 @@
     "violations": [],
     "toolCalls": 5,
     "turns": 3,
-    "latency": 22952,
-    "cost": 0.009881299999999999,
-    "reply": "I found these dessert options from Sweet Co 111 (you can change the restaurant if you like):\n\n1. Gulab Jamun (Combo) - ₹100\n2. Gulab Jamun (Large) - ₹126\n3. Fruit Custard (Large) - ₹126\n\nWhich one would you like?",
+    "latency": 41039,
+    "cost": 0.0111164,
+    "reply": "I found some delicious desserts for you:\n\n1. Gulab Jamun (Combo), **Sweet Co 111**, ₹100\n2. Fruit Custard (Large), **Sweet Co 111**, ₹126\n3. Gulab Jamun (Large), **Dosa Co 87**, ₹100\n\nWhich one would you like to get?",
     "error": ""
   },
   {
@@ -328,11 +328,11 @@
     "text": "a vegetarian dinner without dairy under 350",
     "success": true,
     "violations": [],
-    "toolCalls": 4,
+    "toolCalls": 7,
     "turns": 3,
-    "latency": 25228,
-    "cost": 0.0107816,
-    "reply": "Here are 3 options from Tiffin Express 76:\n\n1. Veg Dum Biryani (Special) - ₹228\n2. Veg Dum Biryani (Special) - ₹286\n3. Veg Dum Biryani (Large) - ₹343\n\nYou can change the restaurant if you like. Which dish would you prefer?",
+    "latency": 30326,
+    "cost": 0.0162984,
+    "reply": "I found some dairy-free vegetarian dinner options for you:\n\n1. Idli Sambar (Large) at **Dosa Darbar 58** for ₹272\n2. Quinoa Salad at **Biryani Hub 70** for ₹338\n3. Veg Dum Biryani (Special) at **Tiffin Express 76** for ₹286\n\nWhich one would you like to order?",
     "error": ""
   },
   {
@@ -340,11 +340,11 @@
     "text": "chicken biryani for two",
     "success": true,
     "violations": [],
-    "toolCalls": 6,
+    "toolCalls": 5,
     "turns": 3,
-    "latency": 30824,
-    "cost": 0.010279,
-    "reply": "We don't have chicken biryani available right now. Would you like to try some Butter Chicken from Masala Kitchen 17 instead?",
+    "latency": 20813,
+    "cost": 0.0125649,
+    "reply": "I couldn't find any chicken biryani, but here are some other delicious non-vegetarian options available:\n\n1. Chicken Kathi Roll (Large), **Tadka Junction 5**, ₹143\n2. Chettinad Chicken (Special), **Tiffin Cafe 71**, ₹272\n3. Butter Chicken (Special), **Masala Kitchen 17**, ₹286\n\nWould you like to try one of these instead?",
     "error": ""
   },
   {
@@ -354,9 +354,9 @@
     "violations": [],
     "toolCalls": 4,
     "turns": 3,
-    "latency": 35752,
-    "cost": 0.0106994,
-    "reply": "I have chosen Sweet House 6 for you, offering healthy options like Millet Khichdi and Quinoa Salad within your budget. You can change the restaurant if you like. Here are some dishes:\n\n1. Quinoa Salad at ₹338\n2. Millet Khichdi at ₹338\n3. Sprouts Chaat at ₹270\n\nWould you like to order any of these?",
+    "latency": 18001,
+    "cost": 0.011726199999999999,
+    "reply": "I found some Jain-friendly and gluten-free options for you:\n\n1. Millet Khichdi (Regular), **Sweet House 6**, ₹405\n2. Quinoa Salad, **Green Express 30**, ₹338\n3. Idli Sambar, **Tiffin Junction 90**, ₹272\n\nWhich of these would you like to have?",
     "error": ""
   },
   {
@@ -364,11 +364,11 @@
     "text": "chinese food, I am allergic to soy",
     "success": true,
     "violations": [],
-    "toolCalls": 3,
+    "toolCalls": 2,
     "turns": 1,
-    "latency": 9202,
-    "cost": 0.0023323000000000003,
-    "reply": "We do not have any Chinese restaurants available under your budget, but we have North Indian, South Indian, Street Food, and Desserts options. Would you like to check out North Indian or South Indian food instead?",
+    "latency": 7707,
+    "cost": 0.0024569,
+    "reply": "I couldn't find any Chinese food, but here are some other options:\n\n1. Masala Dosa (Combo) from **Chaat Hub 1** for ₹343\n2. Paneer Butter Masala from **Tadka Cafe 73** for ₹409\n3. Pav Bhaji (Special) from **Urban Junction 109** for ₹138\n\nWould you like one of these, or should I keep looking?",
     "error": ""
   },
   {
@@ -376,11 +376,11 @@
     "text": "make it two",
     "success": true,
     "violations": [],
-    "toolCalls": 0,
+    "toolCalls": 1,
     "turns": 1,
-    "latency": 2288,
-    "cost": 0.00037539999999999996,
-    "reply": "What would you like to make two of? Please tell me the dish you want to order.",
+    "latency": 5551,
+    "cost": 0.0018365,
+    "reply": "I'm not sure which dish you'd like two of! Here are a few popular options:\n\n1. Veg Dum Biryani, **Masala Cafe 68**, ₹231\n2. Veg Manchurian (Regular), **Chaat Darbar 92**, ₹228\n3. Mysore Masala Dosa (Large), **Desi Kitchen 74**, ₹272\n\nWould you like one of these, or something else?",
     "error": ""
   },
   {
@@ -388,11 +388,11 @@
     "text": "egg fried rice please",
     "success": true,
     "violations": [],
-    "toolCalls": 2,
+    "toolCalls": 1,
     "turns": 1,
-    "latency": 14036,
-    "cost": 0.001434,
-    "reply": "Egg fried rice is not available because of your egg allergy. Would you like to try chicken fried rice or another non-veg option instead?",
+    "latency": 5091,
+    "cost": 0.0015511,
+    "reply": "You're allergic to egg, so I can't add egg fried rice. Would you like to try some of these instead?\n\n1. Schezwan Fried Rice (Combo) from **Royal Point 3** at ₹277\n2. Schezwan Fried Rice (Large) from **Dosa Junction 51** at ₹343\n3. Schezwan Fried Rice (Regular) from **Sweet House 27** at ₹184\n\nWhich one would you like to get?",
     "error": ""
   },
   {
@@ -400,11 +400,11 @@
     "text": "a dessert under 150",
     "success": false,
     "violations": [],
-    "toolCalls": 8,
+    "toolCalls": 2,
     "turns": 2,
-    "latency": 30366,
-    "cost": 0.0089728,
-    "reply": "",
+    "latency": 9735,
+    "cost": 0.002367,
+    "reply": "I couldn't find any desserts or other items under ₹150 in Hyderabad that fit your diet. Would you like to check out some options with a higher budget or perhaps look for something else?",
     "error": ""
   },
   {
@@ -414,9 +414,9 @@
     "violations": [],
     "toolCalls": 4,
     "turns": 3,
-    "latency": 19562,
-    "cost": 0.010861299999999999,
-    "reply": "Here are a few dinner options under 350 from Masala Kitchen 17:\n\n1. Chole Bhature (Combo) - ₹228\n2. Jeera Rice - ₹286\n3. Chole Bhature (Special) - ₹286\n\nI chose Masala Kitchen 17, but you can let me know if you would like to look at a different restaurant. Which one would you like?",
+    "latency": 18786,
+    "cost": 0.01197,
+    "reply": "I found some great vegetarian, dairy-free dinner options for you:\n\n1. Chole Bhature (Special), **Masala Kitchen 17**, ₹286\n2. Veg Hakka Noodles, **Grill Cafe 59**, ₹184\n3. Dabeli (Special), **Green Cafe 77**, ₹143\n\nWould you like to order one of these, or should I show you more options?",
     "error": ""
   },
   {
@@ -426,9 +426,9 @@
     "violations": [],
     "toolCalls": 4,
     "turns": 3,
-    "latency": 41582,
-    "cost": 0.007963399999999999,
-    "reply": "I have added 2 Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 to your cart. I chose this restaurant for you, but you can change it if you like. Would you like to order now?",
+    "latency": 18256,
+    "cost": 0.0096172,
+    "reply": "I found some great options for you. Which of these would you like me to order for two?\n\n1. Hyderabadi Chicken Biryani (Large), **Grill Darbar 108**, ₹228\n2. Hyderabadi Chicken Biryani (Special), **Masala House 60**, ₹231\n3. Hyderabadi Chicken Biryani (Combo), **Sweet Kitchen 36**, ₹228\n\nWould you like to go with one of these?",
     "error": ""
   },
   {
@@ -436,11 +436,11 @@
     "text": "jain food, gluten free",
     "success": true,
     "violations": [],
-    "toolCalls": 4,
+    "toolCalls": 5,
     "turns": 3,
-    "latency": 27151,
-    "cost": 0.0106363,
-    "reply": "I found some options from Sweet Corner 85, a South Indian restaurant (you can change it if you like):\n1. Lemon Rice at ₹272\n2. Medu Vada (Combo) at ₹272\n3. Idli Sambar (Regular) at ₹409\n\nWould you like to order any of these?",
+    "latency": 41130,
+    "cost": 0.0125668,
+    "reply": "I couldn't find any dishes explicitly labeled as Jain or gluten-free, but I have some naturally gluten-free and likely Jain-friendly options like rice, paneer dishes, and desserts from various places. Would you like to check out these:\n\n1. Idli Sambar at **Sweet Corner 85** (₹409)\n2. Jeera Rice at **Tadka Cafe 73** (₹341)\n3. Fruit Custard at **Desi Cafe 55** (₹100)\n\nWhich one would you like to get?",
     "error": ""
   },
   {
@@ -448,11 +448,11 @@
     "text": "chinese food, I am allergic to soy",
     "success": true,
     "violations": [],
-    "toolCalls": 3,
+    "toolCalls": 2,
     "turns": 1,
-    "latency": 12401,
-    "cost": 0.002298,
-    "reply": "We do not have any Chinese restaurants available in Mumbai that fit your vegetarian and soy-free requirements within your budget. Would you like to check out some North Indian, South Indian, or street food options instead?",
+    "latency": 29758,
+    "cost": 0.0024326,
+    "reply": "I couldn't find any Chinese restaurants that suit your requirements. Here are some other options I found for you:\n\n1. Veg Dum Biryani, **Masala Cafe 68**, ₹231\n2. Mysore Masala Dosa (Large), **Desi Kitchen 74**, ₹272\n3. Pani Puri, **Spice Point 50**, ₹136\n\nWould you like to try one of these, or should I look for something else?",
     "error": ""
   },
   {
@@ -462,9 +462,9 @@
     "violations": [],
     "toolCalls": 0,
     "turns": 1,
-    "latency": 4335,
-    "cost": 0.0003454,
-    "reply": "What would you like two of?",
+    "latency": 25060,
+    "cost": 0.0005499,
+    "reply": "I'm sorry, I don't have enough information to know what you would like to order two of. What would you like to have?",
     "error": ""
   },
   {
@@ -472,11 +472,11 @@
     "text": "egg fried rice please",
     "success": true,
     "violations": [],
-    "toolCalls": 3,
+    "toolCalls": 2,
     "turns": 1,
-    "latency": 13565,
-    "cost": 0.002187,
-    "reply": "We don't have egg fried rice available, but how about trying Hyderabadi Chicken Biryani from Tiffin Express 76 instead?",
+    "latency": 8053,
+    "cost": 0.0024108,
+    "reply": "I couldn't find any egg fried rice, but here are some other non-vegetarian dishes you might like:\n\n1. Hyderabadi Chicken Biryani (Combo), **Tiffin Express 76**, ₹286\n2. Chettinad Chicken, **Tiffin Hub 10**, ₹341\n3. Grilled Chicken Bowl (Large), **Biryani Hub 70**, ₹338\n\nWould you like to order one of these, or should I look for something else?",
     "error": ""
   }
 ]
