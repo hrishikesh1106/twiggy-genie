@@ -58,7 +58,7 @@ export function Voice({ onSpeech, reply, busy }: { onSpeech: (text: string) => v
     window.speechSynthesis.cancel(); // so the mic does not hear Genie
     recognition.current = r;
     setProblem("");
-    setListening(true);
+    r.onaudiostart = () => setListening(true);
     setAloud(true);
     r.start();
   }

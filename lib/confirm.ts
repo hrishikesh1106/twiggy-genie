@@ -1,11 +1,13 @@
 import type { UIMessage } from "ai";
 
 const WORD = "(yes|y|yeah|yep|han|haan|haa|ha|sure)( ji| please)?";
-const ACTION = "((place|confirm)( (it|the order|my order))?|order (it|this)|go ahead|(order )?(kar|laga) (do|dijiye|de))";
+const ACTION = "((place|confirm)( (it|the order|my order))?|order (it|this)|go ahead|(order )?(kar|karva|karwa|laga|manga|mangwa) ?(do|dena|dijiye|de))";
 const YES = new RegExp(`^(${WORD}([, ]+${ACTION})?|${ACTION})( please)?[.! ]*$`, "i");
 const NO = /\b(no|nope|not|don'?t|cancel|stop|wait|nahi|mat)\b/i;
 
-const textOf = (m: UIMessage) => m.parts.map((p) => (p.type === "text" ? p.text : "")).join("").trim();
+// Speech often repeats words ("yes yes"), so repeats are merged
+const textOf = (m: UIMessage) => m.parts.map((p) => (p.type === "text" ? p.text : "")).join("").trim()
+  .replace(/\b(\w+)([ ,.!]+\1\b)+/gi, "$1");
 
 // How many times the user said yes after seeing this preview. 0 = not allowed to order
 export function approvals(messages: UIMessage[], confirmationId: string) {
