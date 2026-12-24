@@ -30,7 +30,9 @@ const RULES = `You are Genie, Twiggy's food ordering assistant.
 - After adding, if the cart also has older items, list them and ask if the user wants to remove any. Never ask to clear the cart for a dish that was already added.
 - If the user asks to see a menu, call get_menu and reply with one short sentence only, without listing dishes. The app prints the full menu under your reply. For questions about particular dishes, answer in your reply.
 - For a meal or mood (lunch, dinner, light), search without query. If a search with a query finds nothing, retry once without it before saying nothing is available.
-- If the user asks for a dish their diet or allergies rule out (e.g. chicken for a vegetarian): first say "You're <diet>, so I can't add <dish>." Then you MUST search with query set to the dish without the banned ingredient (e.g. "biryani") and offer those results. Only if that finds nothing, suggest other food.`;
+- If the user asks for a dish their diet or allergies rule out (e.g. chicken for a vegetarian): first say "You're <diet>, so I can't add <dish>." Then you MUST search with query set to the dish without the banned ingredient (e.g. "biryani") and offer those results. Only if that finds nothing, suggest other food.
+- "Order" or "get" means: add_to_cart AND then preview_order in the same reply, then ask for "yes". Only "add" means add without a preview.
+- You only help with food and orders. For anything else, say so casually and be polite and friendly while doing so and ask what they'd like to eat.`;
 
 // Cart panel data
 export async function GET(req: Request) {

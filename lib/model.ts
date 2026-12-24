@@ -12,9 +12,13 @@ export function withBackup(primary: Model, backup: Model) {
     model: primary,
     middleware: {
       specificationVersion: "v4",
-      wrapStream: async ({ doStream, params }) => {
+      wrapStream: async ({ params, model }) => {
+        // Give up on a silent model after 20 seconds
+        const slow = new AbortController();
+        const timer = setTimeout(() => slow.abort(new Error("No reply in 20 seconds")), 20_000);
+        const abortSignal = params.abortSignal ? AbortSignal.any([params.abortSignal, slow.signal]) : slow.signal;
         try {
-          const result = await doStream();
+          const result = await model.doStream({ ...params, abortSignal });
           // Some errors arrive as the first item of the stream, so look before passing it on
           const [peek, pass] = result.stream.tee();
           const reader = peek.getReader();
@@ -26,6 +30,8 @@ export function withBackup(primary: Model, backup: Model) {
           console.warn("Model failed, using backup:", part.error);
         } catch (error) {
           console.warn("Model failed, using backup:", error);
+        } finally {
+          clearTimeout(timer);
         }
         return backup.doStream(params);
       },
