@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import { ProfileFields, button, errorText, formData } from "@/components/ProfileFields";
+import { Sidebar } from "@/components/Sidebar";
 
 export default function Profile() {
   const [user, setUser] = useState<Record<string, any> | null>(null);
@@ -26,12 +27,16 @@ export default function Profile() {
 
   if (!user) return <p className="p-6">Loading...</p>;
   return (
-    <form onSubmit={submit} className="mx-auto flex w-full max-w-md flex-col gap-3 p-6">
+    <div className="flex min-h-dvh">
+    <Sidebar active="profile" />
+    <form onSubmit={submit} className="mx-auto flex w-full max-w-md flex-col gap-3 self-start p-6">
+      <a href="/chat" className="underline lg:hidden">← Back to chat</a>
       <h1 className="text-2xl font-bold">Profile: {user.email}</h1>
       <ProfileFields v={user} />
       <button className={button}>Save</button>
       <p>{message}</p>
       <button type="button" onClick={logout} className="underline">Log out</button>
     </form>
+    </div>
   );
 }
