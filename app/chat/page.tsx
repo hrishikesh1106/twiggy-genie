@@ -85,7 +85,7 @@ export default function Chat() {
                 {menu && <MenuList part={menu} />}
                                 {tools.map((t) => {
                   const orderId = (t.output as any)?.structuredContent?.order_id;
-                  return t.toolName === "place_order" && orderId ? <OrderTracker key={orderId} id={orderId} /> : null;
+                  return (t.toolName === "place_order" || t.toolName === "track_order") && orderId ? <OrderTracker key={t.toolCallId} id={orderId} /> : null;
                 })}
               </div>
             );

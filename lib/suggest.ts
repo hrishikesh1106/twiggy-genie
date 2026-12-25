@@ -12,13 +12,13 @@ export function suggest(reply: UIMessage): Suggestion[] {
 
   const preview = ok("preview_order");
   if (preview) return [
-    { label: "Yes, place the order", send: "yes" },
+    { label: "Yes, place the order", send: "Yes, place the order" },
     ...same("Remove everything from my cart"),
   ];
 
   if (JSON.stringify(tools).includes("Cart has items from")) return [
-    { label: "Yes, switch restaurant", send: "yes" },
-    { label: "Keep my cart", send: "No, keep my cart" },
+    { label: "Yes, go ahead", send: "Yes, go ahead" },
+    { label: "No, keep my cart", send: "No, keep my cart" },
   ];
 
   const cart = ok("add_to_cart");
@@ -29,7 +29,7 @@ export function suggest(reply: UIMessage): Suggestion[] {
 
   const found = ok("search_restaurants")?.restaurants;
   if (found?.length) return [
-    ...found.slice(0, 2).map((r: any) => ({ label: `Add ${r.dishes[0].name}`, send: `Add ${r.dishes[0].name} from ${r.name}` })),
+    ...same(...found.slice(0, 2).map((r: any) => `Add ${r.dishes[0].name} from ${r.name}`)),
     ...same(`View ${found[0].name} menu`),
   ];
 

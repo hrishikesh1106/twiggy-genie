@@ -1,4 +1,4 @@
-export const PROMPTS = ["Popular near me", "Healthy options", "Chinese under ₹300", "Something spicy under ₹300"];
+export const PROMPTS = ["Order my usual","Popular near me", "Healthy options", "Chinese under ₹300", "Something spicy under ₹300"];
 
 export function Sidebar({ active = "chat" }: { active?: "chat" | "profile" }) {
   const style = (page: string) =>

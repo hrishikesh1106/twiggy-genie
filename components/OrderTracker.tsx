@@ -25,7 +25,9 @@ export function OrderTracker({ id }: { id: number }) {
         <ol className="flex flex-col gap-1.5 text-sm">
           {STAGES.map(([key, label], i) => (
             <li key={key} className={`flex items-center gap-2 ${i > current ? "text-gray-400" : ""}`}>
-              <span className={`h-2.5 w-2.5 rounded-full ${i > current ? "bg-sand" : i === current && key !== "DELIVERED" ? "animate-pulse bg-orange-600" : "bg-green-600"}`} />
+                            {i < current || status === "DELIVERED"
+                ? <span aria-label="done" className="w-2.5 text-xs font-bold text-green-600">✓</span>
+                : <span className={`h-2.5 w-2.5 rounded-full ${i === current ? "animate-pulse bg-orange-600" : "bg-gray-300"}`} />}
               <span className={i === current ? "font-semibold" : ""}>{label}</span>
             </li>
           ))}

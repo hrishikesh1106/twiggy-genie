@@ -3,8 +3,9 @@ import { createMCPClient } from "@ai-sdk/mcp";
 import { convertToModelMessages, createUIMessageStreamResponse, isStepCount, streamText, toUIMessageStream, type UIMessage } from "ai";
 import { getUser, signToken } from "@/lib/auth";
 import { viewCart } from "@/lib/commerce";
-import { approvals , canReplaceCart} from "@/lib/confirm";
+import { approvals , canReplaceCart , latestPreviewId} from "@/lib/confirm";
 import { withUser } from "@/lib/http";
+import { findUsual } from "@/lib/usual";
 
 const RULES = `You are Genie, Twiggy's food ordering assistant.
 - Use the tools for all facts. Never invent dishes, prices or ids.
@@ -35,7 +36,9 @@ const RULES = `You are Genie, Twiggy's food ordering assistant.
 - You only help with food and orders. For anything else, say so casually and be polite and friendly while doing so and ask what they'd like to eat.
 - Never say you cleared or removed anything unless a tool call in this reply removed it.
 - Never promise to message later. The order card below updates by itself while the page is open.
-- Say an order is placed only if place_order returned an order_id. Never show confirmation ids.`;
+- If the user asks about an order's status or its tracking card, always call track_order. The card appears under your reply.
+- Say an order is placed only if place_order returned an order_id. Never show confirmation ids.
+- If the user asks for their usual, use "Usual order" and name the dish and restaurant. If it is "none yet", say so.`;
 
 // Cart panel data
 export async function GET(req: Request) {
@@ -58,9 +61,10 @@ export async function POST(req: Request) {
   tools.place_order = {
     ...place,
     execute: async (input: any, options: any) => {
-      const yes = approvals(messages, input.confirmation_id);
+      const id = latestPreviewId(messages) ?? input.confirmation_id;
+      const yes = approvals(messages, id);
       if (!yes) return { isError: true, content: [{ type: "text", text: "NOT PLACED. Tell the user the order is not placed and ask them to reply yes." }] };
-      return place.execute!({ ...input, confirm_high_value: yes >= 2 }, options);
+      return place.execute!({ ...input, confirmation_id: id, confirm_high_value: yes >= 2 }, options);
     },
   } as typeof place;
   const add = tools.add_to_cart;
@@ -70,13 +74,28 @@ export async function POST(req: Request) {
       add.execute!({ ...input, replace_cart: input.replace_cart && canReplaceCart(messages) }, options),
   } as typeof add;
   const current = await viewCart(user);
+  const usual = await findUsual(user);
+  const usualText = usual ? `${usual.name} (dish_id ${usual.dish_id}) from ${usual.restaurant}, ₹${usual.price}` : "none yet";
   // After an order, hide the older chat from the model, or it thinks those dishes are still in the cart
   const lastOrder = messages.findLastIndex((m) => m.parts.some((p) =>
     p.type === "dynamic-tool" && p.toolName === "place_order" && (p.output as any)?.structuredContent?.order_id));
   const recent = lastOrder < 0 ? messages : messages.slice(lastOrder - 1);
+  // One tool at a time, in the order asked: a preview must not run before the add has finished
+  let queue: Promise<unknown> = Promise.resolve();
+  for (const name of Object.keys(tools)) {
+    const tool = tools[name];
+    tools[name] = {
+      ...tool,
+      execute: (input: any, options: any) => {
+        const run = queue.then(() => tool.execute!(input, options));
+        queue = run.catch(() => {});
+        return run;
+      },
+    } as typeof tool;
+  }
   const result = streamText({
     model: geminiWithBackup(),
-    instructions: `${RULES}\nUser: diet ${user.diet}, allergens ${user.allergens.join(", ") || "none"}, city ${user.city}, budget ₹${user.budget}.\nCart right now: ${current.items.length ? JSON.stringify(current.items) : "EMPTY"}`,
+    instructions: `${RULES}\nUser: diet ${user.diet}, allergens ${user.allergens.join(", ") || "none"}, city ${user.city}, budget ₹${user.budget}.\nCart right now: ${current.items.length ? JSON.stringify(current.items) : "EMPTY"}\nUsual order: ${usualText}`,
     messages: await convertToModelMessages(recent),
     tools,
     stopWhen: isStepCount(8),

@@ -27,3 +27,11 @@ export function canReplaceCart(messages: UIMessage[]) {
   return !!reply && YES.test(textOf(reply)) && asked.parts.some((p) =>
     p.type === "dynamic-tool" && p.toolName === "add_to_cart" && JSON.stringify(p.output ?? "").includes("Cart has items from"));
 }
+
+
+// The id of the newest preview, so the model can't send an old one
+export function latestPreviewId(messages: UIMessage[]): string | undefined {
+  return messages.flatMap((m) => m.parts).flatMap((p) =>
+    p.type === "dynamic-tool" && p.toolName === "preview_order" && p.state === "output-available"
+      ? [(p.output as any)?.structuredContent?.confirmation_id] : []).filter(Boolean).at(-1);
+}
