@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { sessionCookie, signToken } from "@/lib/auth";
-import { CITIES, signupSchema } from "@/lib/profile";
+import { locate, signupSchema } from "@/lib/profile";
 
 export async function POST(req: Request) {
   const parsed = signupSchema.safeParse(await req.json().catch(() => null));
@@ -10,7 +10,7 @@ export async function POST(req: Request) {
 
   const { password, ...p } = parsed.data;
   const [user] = await db.insert(users)
-    .values({ ...p, ...CITIES[p.city], passwordHash: await bcrypt.hash(password, 10) })
+    .values({ ...p, ...locate(p), passwordHash: await bcrypt.hash(password, 10) })
     .onConflictDoNothing({ target: users.email })
     .returning({ id: users.id });
   if (!user) return Response.json({ error: "Email already registered" }, { status: 409 });

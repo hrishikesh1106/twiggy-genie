@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { getUser } from "@/lib/auth";
-import { CITIES, profileSchema } from "@/lib/profile";
+import { locate, profileSchema } from "@/lib/profile";
 
 export async function GET(req: Request) {
   const user = await getUser(req);
@@ -19,6 +19,6 @@ export async function PUT(req: Request) {
   if (!parsed.success) return Response.json({ error: parsed.error.issues }, { status: 400 });
 
   const p = parsed.data;
-  await db.update(users).set({ ...p, ...CITIES[p.city] }).where(eq(users.id, user.id));
+  await db.update(users).set({ ...p, ...locate(p) }).where(eq(users.id, user.id));
   return Response.json({ ok: true });
 }

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { distanceKm } from "./rules";
 
 export const CITIES = {
   Bengaluru: { lat: 12.9716, lng: 77.5946 },
@@ -42,9 +43,19 @@ export const profileSchema = z.object({
   city,
   budget: z.number().int().positive().default(500),
   address: z.string().max(300).default(""),
+  lat: z.coerce.number().min(-90).max(90).optional(),
+  lng: z.coerce.number().min(-180).max(180).optional(),
 });
 
 export const signupSchema = profileSchema.extend({
   email: z.email().transform((e) => e.toLowerCase()),
   password: z.string().min(8).max(72),
 });
+
+// The user's own position if it is within 50 km of their city, otherwise the city centre
+export function locate(p: { city: City; lat?: number; lng?: number }) {
+  const centre = CITIES[p.city];
+  if (p.lat === undefined || p.lng === undefined) return centre;
+  const here = { lat: p.lat, lng: p.lng };
+  return distanceKm(here, centre) <= 50 ? here : centre;
+}
