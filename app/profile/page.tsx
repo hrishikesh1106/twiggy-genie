@@ -1,11 +1,14 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { ProfileFields, button, errorText, formData } from "@/components/ProfileFields";
-import { Sidebar } from "@/components/Sidebar";
+import { BottomNav, Sidebar } from "@/components/Sidebar";
 
 export default function Profile() {
   const [user, setUser] = useState<Record<string, any> | null>(null);
   const [message, setMessage] = useState("");
+
+  const router = useRouter();
 
   useEffect(() => {
     fetch("/api/profile").then(async (res) => {
@@ -27,16 +30,16 @@ export default function Profile() {
 
   if (!user) return <p className="p-6">Loading...</p>;
   return (
-    <div className="flex min-h-dvh">
+    <div className="flex min-h-dvh pb-16 lg:pb-0">
     <Sidebar active="profile" />
     <form onSubmit={submit} className="mx-auto flex w-full max-w-md flex-col gap-3 self-start p-6">
-      <a href="/chat" className="underline lg:hidden">← Back to chat</a>
       <h1 className="text-2xl font-bold">Profile: {user.email}</h1>
       <ProfileFields v={user} />
       <button className={button}>Save</button>
       <p>{message}</p>
       <button type="button" onClick={logout} className="underline">Log out</button>
     </form>
+    <BottomNav active="profile" onCart={() => { sessionStorage.setItem("openCart", "1"); router.push("/chat"); }} />
     </div>
   );
 }
