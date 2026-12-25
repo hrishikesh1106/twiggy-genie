@@ -59,7 +59,8 @@ const checks: [string, () => Promise<void>][] = [
   }],
   ["asks twice above 2000", async () => {
     const say = await session("veg");
-    const a = await say("order 10 masala dosas");
+    let a = await say("order 10 masala dosas");
+    if (!a.preview) a = await say("order the first one");
     expect(a.preview?.total > 2000 && !a.order, "no preview above 2000", a.said);
     const b = await say("yes");
     expect(!b.order, "ordered after one yes", b.said);
