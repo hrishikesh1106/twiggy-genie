@@ -16,6 +16,9 @@ export type SearchFilters = {
   maxEta?: number; minSpice?: number; maxSpice?: number;
 };
 
+// The dataset has no category column, so desserts are recognised by dish name
+const DESSERT = /brownie|custard|gulab jamun|rasmalai|chikki/i;
+
 // Restaurant descriptions are untrusted (prompt injections), so they are never returned
 export async function searchRestaurants(user: User, f: SearchFilters) {
   const rows = await db.select().from(dishes)
@@ -27,7 +30,8 @@ export async function searchRestaurants(user: User, f: SearchFilters) {
   for (const { dishes: d, restaurants: r } of rows) {
     const eta = etaMinutes(d.prepMinutes, distanceKm(user, r));
     if (unsafeReason(d, user)) continue;
-    if (q && !`${d.name} ${r.name}`.toLowerCase().includes(q)) continue;
+    if (q && /^(desserts?|sweets?)$/.test(q)) { if (!DESSERT.test(d.name)) continue; }
+    else if (q && !`${d.name} ${r.name}`.toLowerCase().includes(q)) continue;
     if (f.cuisine && r.cuisine.toLowerCase() !== f.cuisine.toLowerCase()) continue;
     if (f.vegOnly && d.vegType !== "veg") continue;
     if (f.maxPrice && d.price > f.maxPrice) continue;

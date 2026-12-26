@@ -31,7 +31,7 @@ export function createMcpServer(user: c.User) {
   server.registerTool("search_restaurants", {
     description: "Search open restaurants and dishes in the user's city. Results already exclude the user's allergens and diet violations. All filters are optional.",
     inputSchema: {
-      query: z.string().optional().describe("Part of a dish or restaurant name"),
+      query: z.string().optional().describe('Part of a dish or restaurant name, or "dessert"'),
       cuisine: z.string().optional(), veg_only: z.boolean().optional(),
       max_price: z.number().positive().optional().describe("Per dish, in rupees"),
       min_rating: z.number().optional(), max_eta_minutes: z.number().positive().optional(),
