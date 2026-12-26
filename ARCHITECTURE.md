@@ -2,24 +2,7 @@
 
 ## Diagram
 
-```mermaid
-flowchart LR
-  B["💬 Genie web chat<br/>text and voice"]:::ui -->|session cookie| C["🤖 Agent<br/>/api/chat"]:::agent
-  C -->|prompt and tool calls| G["✨ Gemini"]:::ai
-  C -->|bearer token| M["🔌 MCP server<br/>/mcp, 8 tools"]:::mcp
-  X["🧩 MCP clients"]:::ui -->|bearer token| M
-  M --> L["🛡️ Commerce logic<br/>and guardrails"]:::core
-  R["🌐 REST API"]:::mcp --> L
-  L --> D[("🗄️ Neon Postgres")]:::db
-  L -.->|order status over SSE| B
-
-  classDef ui fill:#FFE8DC,stroke:#FC641E,color:#25201E
-  classDef agent fill:#FC641E,stroke:#C24A10,color:#ffffff
-  classDef ai fill:#EDE4FF,stroke:#7C4DFF,color:#25201E
-  classDef mcp fill:#E0F0FF,stroke:#1E88E5,color:#25201E
-  classDef core fill:#E3F6E5,stroke:#2E7D32,color:#25201E
-  classDef db fill:#FFF4CC,stroke:#C79100,color:#25201E
-```
+![Twiggy Genie Architecture](architecture.svg)
 
 Next.js on Vercel, Drizzle ORM, MCP TypeScript SDK, Vercel AI SDK. The web agent is an ordinary client of `/mcp`, so it and outside assistants follow the same rules.
 
